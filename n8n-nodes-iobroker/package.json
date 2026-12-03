@@ -50,7 +50,7 @@
 		"n8n-workflow": "^2.16.0",
 		"eslint": "^10.13.0",
 		"eslint-plugin-n8n-nodes-base": "^2.0.0",
-		"prettier": "^3.9.10",
+		"prettier": "^3.10.1",
 		"typescript": "~6.0.3"
 	},
 	"peerDependencies": {
