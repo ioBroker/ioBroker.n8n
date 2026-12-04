@@ -12,6 +12,13 @@
 
 With _n8n Adapter_ you can edit and execute [n8n](https://n8n.io/) workflows directly from ioBroker.
 
+## n8n version
+- This adapter embeds n8n from npm and uses the n8n 2.x line.
+- Starting with n8n v3, n8n is no longer published as an npm package (the npm package is deprecated and only receives security fixes). Self-hosting n8n v3 is only possible with the official Docker image, and only PostgreSQL is supported as a database (no MariaDB/MySQL). See [n8n v3.0 breaking changes](https://docs.n8n.io/changelog/v30-breaking-changes).
+- n8n v2 is supported by n8n for 12 months after the stable v3 release.
+- An upgrade of an n8n instance to v3 cannot be rolled back.
+- If you run n8n separately (e.g. in Docker), you can use the community nodes [n8n-nodes-iobroker](https://github.com/oweitman/n8n-nodes-iobroker) to connect to ioBroker.
+
 ## Todo
 - Remove not working nodes
 
@@ -20,6 +27,10 @@ With _n8n Adapter_ you can edit and execute [n8n](https://n8n.io/) workflows dir
 	### **WORK IN PROGRESS**
 -->
 ## Changelog
+### **WORK IN PROGRESS**
+* (@GermanBluefox) Added information about n8n v3 to README (#260)
+
+
 ### 0.3.1 (2026-10-15)
 - (ioBroker-Bot) Adapter requires js-controller >= 6.0.11 now.
 * (@GermanBluefox) Updated packages
