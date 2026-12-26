@@ -41,7 +41,7 @@
 	"dependencies": {
 		"@iobroker/adapter-core": "^3.4.3",
 		"@iobroker/type-detector": "^6.4.0",
-		"ws": "^8.22.0",
+		"ws": "^8.23.4",
 		"@iobroker/socket-client-backend": "^5.4.1"
 	},
 	"devDependencies": {
