@@ -485,6 +485,9 @@ type ControlType =
 	| 'stop'
 	| 'openedClosed'
 	| 'alarm'
+	| 'presence'
+	| 'mode'
+	| 'actualMode'
 	| 'color'
 	| 'colorRed'
 	| 'colorGreen'
@@ -666,6 +669,16 @@ function getControlType(
 	} else if (device.type === Types.motion) {
 		if (state.name === 'ACTUAL') {
 			smartType = 'alarm';
+		}
+	} else if (device.type === Types.presence) {
+		if (state.name === 'ACTUAL') {
+			smartType = 'presence';
+		}
+	} else if (device.type === Types.modeSelect) {
+		if (state.name === 'SET') {
+			smartType = 'mode';
+		} else if (state.name === 'ACTUAL') {
+			smartType = 'actualMode';
 		}
 	} else if (device.type === Types.rgb) {
 		if (state.name === 'RED') {
