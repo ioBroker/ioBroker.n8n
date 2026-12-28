@@ -509,6 +509,19 @@ function getControlType(device, state) {
             smartType = 'alarm';
         }
     }
+    else if (device.type === type_detector_1.Types.presence) {
+        if (state.name === 'ACTUAL') {
+            smartType = 'presence';
+        }
+    }
+    else if (device.type === type_detector_1.Types.modeSelect) {
+        if (state.name === 'SET') {
+            smartType = 'mode';
+        }
+        else if (state.name === 'ACTUAL') {
+            smartType = 'actualMode';
+        }
+    }
     else if (device.type === type_detector_1.Types.rgb) {
         if (state.name === 'RED') {
             smartType = 'colorRed';

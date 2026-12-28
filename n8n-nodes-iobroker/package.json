@@ -39,13 +39,13 @@
 		]
 	},
 	"dependencies": {
-		"@iobroker/adapter-core": "^3.4.3",
+		"@iobroker/adapter-core": "^3.5.0",
 		"@iobroker/type-detector": "^6.4.0",
-		"ws": "^8.22.0",
-		"@iobroker/socket-client-backend": "^5.4.1"
+		"ws": "^8.23.4",
+		"@iobroker/socket-client-backend": "^5.7.0"
 	},
 	"devDependencies": {
-		"@typescript-eslint/parser": "~8.76.0",
+		"@typescript-eslint/parser": "~8.77.0",
 		"@iobroker/types": "^7.2.5",
 		"n8n-workflow": "^2.16.0",
 		"eslint": "^10.17.0",
