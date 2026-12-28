@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "n8n",
-    "version": "0.3.1",
+    "version": "0.4.0",
     "news": {
+      "0.4.0": {
+        "en": "Updated `@iobroker/socket-classes` to 2.14.3: it reads the repositories of js-controller 8\nPresence sensors and mode selections have named controls: `presence`, `mode` and `actualMode`\nUpdated packages",
+        "de": "`@iobroker/socket-classes` auf 2.14.3 aktualisiert: Die Repositories von js-controller 8 werden gelesen\nAnwesenheitssensoren und Modusauswahlen haben benannte Steuerelemente: `presence`, `mode` und `actualMode`\nPakete aktualisiert",
+        "ru": "`@iobroker/socket-classes` обновлён до 2.14.3: читаются репозитории js-controller 8\nУ датчиков присутствия и выбора режима есть именованные элементы управления: `presence`, `mode` и `actualMode`\nОбновлены пакеты",
+        "pt": "`@iobroker/socket-classes` atualizado para 2.14.3: lê os repositórios do js-controller 8\nSensores de presença e seleções de modo têm controlos com nome: `presence`, `mode` e `actualMode`\nPacotes atualizados",
+        "nl": "`@iobroker/socket-classes` bijgewerkt naar 2.14.3: leest de repositories van js-controller 8\nAanwezigheidssensoren en moduskeuzes hebben benoemde bedieningselementen: `presence`, `mode` en `actualMode`\nPakketten bijgewerkt",
+        "fr": "`@iobroker/socket-classes` mis à jour vers 2.14.3 : les dépôts de js-controller 8 sont lus\nLes capteurs de présence et les sélections de mode ont des contrôles nommés : `presence`, `mode` et `actualMode`\nPaquets mis à jour",
+        "it": "`@iobroker/socket-classes` aggiornato a 2.14.3: legge i repository di js-controller 8\nI sensori di presenza e le selezioni di modalità hanno controlli con nome: `presence`, `mode` e `actualMode`\nPacchetti aggiornati",
+        "es": "`@iobroker/socket-classes` actualizado a 2.14.3: lee los repositorios de js-controller 8\nLos sensores de presencia y las selecciones de modo tienen controles con nombre: `presence`, `mode` y `actualMode`\nPaquetes actualizados",
+        "pl": "Zaktualizowano `@iobroker/socket-classes` do 2.14.3: odczytuje repozytoria js-controller 8\nCzujniki obecności i wybór trybu mają nazwane elementy sterujące: `presence`, `mode` i `actualMode`\nZaktualizowano pakiety",
+        "uk": "`@iobroker/socket-classes` оновлено до 2.14.3: читаються репозиторії js-controller 8\nДатчики присутності та вибір режиму мають іменовані елементи керування: `presence`, `mode` та `actualMode`\nОновлено пакети",
+        "zh-cn": "`@iobroker/socket-classes` 更新到 2.14.3：可读取 js-controller 8 的软件源\n存在传感器和模式选择具有命名控件：`presence`、`mode` 和 `actualMode`\n更新了软件包"
+      },
       "0.3.1": {
         "en": "Adapter requires js-controller >= 6.0.11 now.\nUpdated packages\nThe tab in admin runs through the port and the login of admin (option \"Open n8n via admin\", on by default, admin 8.2.1 is required, with an older admin n8n is opened directly on its own port). n8n is then no longer reachable directly on its own port, webhooks still are\nOccupied TCP ports (service, n8n editor, n8n task broker) are reported to js-controller 8 (`registerUsedResource`)\nThe n8n task broker port depends on the instance number (5679 + 10 * instance), so several instances can run on one host\nAdmin 7.6.20 is enough again, the proxy of admin is only used with admin 8.2.1 or newer\nTested with node.js 22 and 24 (node.js 26 is not supported by n8n 2.35 yet)",
         "de": "Adapter benötigt jetzt JS-Controller >= 6.0.11.\nNeue Pakete\nDer Admin-Tab läuft über den Port und den Login von Admin (Option „N8n über Admin öffnen“, standardmäßig ist Admin 8.2.1 erforderlich, bei einem älteren Admin wird n8n direkt auf seinem Port geöffnet). n8n ist dann nicht mehr direkt erreichbar, Webhooks sind immer noch\nBelegte TCP-Ports (Service, N8N Editor, N8N Task Broker) werden an JS-Controller 8 (`RegisterUsedResource`) gemeldet\nDer n8n Task Broker-Port hängt von der Instanznummer ab (5679 + 10 *), sodass mehrere Instanzen auf einem Host laufen\nAdmin 7.6.20 reicht wieder, der Proxy von admin wird nur ab Admin 8.2.1 benutzt\nGetestet mit node.js 22 und 24 (node.js 26 unterstützt n8n 2.35 noch nicht)",
@@ -80,19 +93,6 @@
         "pl": "Wdrożone pliki do odczytu / zapisu i dzienniki\n",
         "uk": "Реалізовано читання/запис файлів та журналів\n",
         "zh-cn": "已读/写文件和日志\n"
-      },
-      "0.1.0": {
-        "en": "Implemented read devices",
-        "de": "Implementierte Lesegeräte",
-        "ru": "Внедренные устройства чтения",
-        "pt": "Dispositivos de leitura implementados",
-        "nl": "Uitgevoerde leesapparaten",
-        "fr": "Dispositifs de lecture mis en œuvre",
-        "it": "Dispositivi di lettura implementati",
-        "es": "Dispositivos de lectura aplicados",
-        "pl": "Wdrożone urządzenia do odczytu",
-        "uk": "Реалізовані пристрої для читання",
-        "zh-cn": "已执行的读取设备"
       }
     },
     "titleLang": {

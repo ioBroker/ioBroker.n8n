@@ -1,4 +1,7 @@
 # Older changes
+## 0.1.2 (2025-08-26)
+* (@GermanBluefox) Used better format for device description
+
 ## 0.1.1 (2025-08-25)
 * (bluefox) Implemented read/write files and logs
 
