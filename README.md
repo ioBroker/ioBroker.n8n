@@ -23,6 +23,7 @@ With _n8n Adapter_ you can edit and execute [n8n](https://n8n.io/) workflows dir
 ### **WORK IN PROGRESS**
 - (@GermanBluefox) Updated `@iobroker/socket-classes` to 2.14.3: it reads the repositories of js-controller 8
 - (@GermanBluefox) Presence sensors and mode selections have named controls: `presence`, `mode` and `actualMode`
+- (@GermanBluefox) Updated packages
 
 ### 0.3.1 (2026-10-15)
 - (ioBroker-Bot) Adapter requires js-controller >= 6.0.11 now.
