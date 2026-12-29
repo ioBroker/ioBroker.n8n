@@ -1,4 +1,7 @@
 # Older changes
+## 0.1.3 (2025-09-02)
+* (@GermanBluefox) Added link from instances to n8n
+
 ## 0.1.2 (2025-08-26)
 * (@GermanBluefox) Used better format for device description
 

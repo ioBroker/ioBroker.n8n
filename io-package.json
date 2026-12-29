@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "n8n",
-    "version": "0.4.0",
+    "version": "0.4.1",
     "news": {
+      "0.4.1": {
+        "en": "A failed or interrupted installation of n8n is reported with the error of npm and repeated on the next start\nIf an update of n8n fails, the installed version is started\nSeveral instances install n8n one after another, and a running installation stops together with the instance",
+        "de": "Eine fehlgeschlagene oder abgebrochene Installation von n8n wird mit der Fehlermeldung von npm gemeldet und beim nächsten Start wiederholt\nWenn ein Update von n8n fehlschlägt, wird die installierte Version gestartet\nMehrere Instanzen installieren n8n nacheinander, und eine laufende Installation stoppt zusammen mit der Instanz",
+        "ru": "О неудачной или прерванной установке n8n сообщается с ошибкой npm, и при следующем запуске она повторяется\nЕсли обновление n8n не удалось, запускается установленная версия\nНесколько экземпляров устанавливают n8n по очереди, а текущая установка останавливается вместе с экземпляром",
+        "pt": "Uma instalação do n8n falhada ou interrompida é comunicada com o erro do npm e repetida no próximo arranque\nSe uma atualização do n8n falhar, é iniciada a versão instalada\nVárias instâncias instalam o n8n uma após a outra, e uma instalação em curso para juntamente com a instância",
+        "nl": "Een mislukte of onderbroken installatie van n8n wordt gemeld met de fout van npm en bij de volgende start herhaald\nAls een update van n8n mislukt, wordt de geïnstalleerde versie gestart\nMeerdere instanties installeren n8n na elkaar, en een lopende installatie stopt samen met de instantie",
+        "fr": "Une installation de n8n échouée ou interrompue est signalée avec l'erreur de npm et répétée au prochain démarrage\nSi une mise à jour de n8n échoue, la version installée est démarrée\nPlusieurs instances installent n8n l'une après l'autre, et une installation en cours s'arrête avec l'instance",
+        "it": "Un'installazione di n8n non riuscita o interrotta viene segnalata con l'errore di npm e ripetuta al prossimo avvio\nSe un aggiornamento di n8n non riesce, viene avviata la versione installata\nPiù istanze installano n8n una dopo l'altra, e un'installazione in corso si arresta insieme all'istanza",
+        "es": "Una instalación fallida o interrumpida de n8n se notifica con el error de npm y se repite en el próximo inicio\nSi falla una actualización de n8n, se inicia la versión instalada\nVarias instancias instalan n8n una tras otra, y una instalación en curso se detiene junto con la instancia",
+        "pl": "Nieudana lub przerwana instalacja n8n jest zgłaszana z błędem npm i powtarzana przy następnym uruchomieniu\nJeśli aktualizacja n8n się nie powiedzie, uruchamiana jest zainstalowana wersja\nKilka instancji instaluje n8n jedna po drugiej, a trwająca instalacja zatrzymuje się razem z instancją",
+        "uk": "Про невдале або перерване встановлення n8n повідомляється з помилкою npm, і під час наступного запуску воно повторюється\nЯкщо оновлення n8n не вдалося, запускається встановлена версія\nКілька екземплярів встановлюють n8n по черзі, а поточне встановлення зупиняється разом з екземпляром",
+        "zh-cn": "n8n 安装失败或中断时会显示 npm 的错误信息，并在下次启动时重新安装\n如果 n8n 更新失败，则启动已安装的版本\n多个实例会依次安装 n8n，正在进行的安装会随实例一起停止"
+      },
       "0.4.0": {
         "en": "Updated `@iobroker/socket-classes` to 2.14.3: it reads the repositories of js-controller 8\nPresence sensors and mode selections have named controls: `presence`, `mode` and `actualMode`\nUpdated packages",
         "de": "`@iobroker/socket-classes` auf 2.14.3 aktualisiert: Die Repositories von js-controller 8 werden gelesen\nAnwesenheitssensoren und Modusauswahlen haben benannte Steuerelemente: `presence`, `mode` und `actualMode`\nPakete aktualisiert",
@@ -80,19 +93,6 @@
         "pl": "Używany lepszy format dla opisu urządzenia",
         "uk": "Використовується кращий формат для опису пристрою",
         "zh-cn": "设备描述使用了更好的格式"
-      },
-      "0.1.1": {
-        "en": "Implemented read/write files and logs\n",
-        "de": "Ergänzte Schreib-/Lesedateien und Protokolle\n",
-        "ru": "Реализованные файлы чтения/записи и журналы\n",
-        "pt": "Arquivos e logs de leitura/gravação implementados\n",
-        "nl": "Geïmplementeerde lees-/schrijfbestanden en logs\n",
-        "fr": "Mise en œuvre des fichiers et journaux de lecture/écriture\n",
-        "it": "File e log di lettura/scrittura implementati\n",
-        "es": "Registros y registros de lectura/escritura aplicados\n",
-        "pl": "Wdrożone pliki do odczytu / zapisu i dzienniki\n",
-        "uk": "Реалізовано читання/запис файлів та журналів\n",
-        "zh-cn": "已读/写文件和日志\n"
       }
     },
     "titleLang": {

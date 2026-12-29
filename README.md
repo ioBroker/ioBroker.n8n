@@ -20,7 +20,7 @@ With _n8n Adapter_ you can edit and execute [n8n](https://n8n.io/) workflows dir
 	### **WORK IN PROGRESS**
 -->
 ## Changelog
-### **WORK IN PROGRESS**
+### 0.4.1 (2026-12-29)
 - (@GermanBluefox) A failed or interrupted installation of n8n is reported with the error of npm and repeated on the next start
 - (@GermanBluefox) If an update of n8n fails, the installed version is started
 - (@GermanBluefox) Several instances install n8n one after another, and a running installation stops together with the instance
@@ -44,9 +44,6 @@ With _n8n Adapter_ you can edit and execute [n8n](https://n8n.io/) workflows dir
 
 ### 0.2.0 (2025-09-04)
 * (@GermanBluefox) Implemented file selector. The format of trigger/read/write on file was changed.
-
-### 0.1.3 (2025-09-02)
-* (@GermanBluefox) Added link from instances to n8n
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 
