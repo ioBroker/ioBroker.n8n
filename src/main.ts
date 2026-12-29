@@ -1,6 +1,6 @@
 import { setDefaultResultOrder } from 'node:dns';
 import { isIP, setDefaultAutoSelectFamily } from 'node:net';
-import { execSync, spawn, exec } from 'node:child_process';
+import { execSync, spawn } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, readdirSync, lstatSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import express, { type Express, type NextFunction, type Request, type Response } from 'express';
@@ -22,6 +22,7 @@ const N8N_VERSION = pack.devDependencies.n8n || pack.dependencies.n8n || '1.99.0
 import type { IOSocketClass } from 'iobroker.ws';
 import { WebServer, checkPublicIP, CertificateManager, type CertificateCollection } from '@iobroker/webserver';
 import type { N8NAdapterConfig } from './types';
+import { installEngine } from './lib/install';
 import { SocketAdmin, type Server, type Store, type SocketSettings } from '@iobroker/socket-classes';
 import { SocketIO } from '@iobroker/ws-server';
 
@@ -110,6 +111,9 @@ export class N8NAdapter extends Adapter {
     private killResolve: (() => void) | null = null;
     private certManager: CertificateManager | null = null;
     private stopping = false;
+    /** Stops a running installation of n8n */
+    private readonly installAbort = new AbortController();
+    private installPromise: Promise<string | null> | null = null;
     /** Ports of the n8n process registered in the used resources of the host, so they can be freed when n8n exits */
     private reportedN8nPorts: UsedTcpPort[] = [];
     /** Register and free go to the host one after another, so a free cannot overtake the register it undoes */
@@ -492,76 +496,25 @@ export class N8NAdapter extends Adapter {
         return 'npm';
     }
 
-    async installN8N(): Promise<string> {
+    /** Install n8n if required. Returns the directory of n8n, or null if there is no n8n that can be started */
+    async installN8N(): Promise<string | null> {
         const n8nDir = `${getAbsoluteDefaultDataDir()}n8n-engine`;
-        if (!existsSync(n8nDir)) {
-            mkdirSync(n8nDir);
-        }
-        let forceInstall = false;
-        if (!existsSync(`${n8nDir}/package.json`)) {
-            writeFileSync(
-                `${n8nDir}/package.json`,
-                JSON.stringify(
-                    {
-                        name: 'n8n-engine',
-                        version: '0.0.8',
-                        private: true,
-                        dependencies: {
-                            n8n: N8N_VERSION,
-                        },
-                    },
-                    null,
-                    4,
-                ),
-            );
-            forceInstall = true;
-        } else {
-            const pack = JSON.parse(readFileSync(`${n8nDir}/package.json`).toString());
-            if (pack.dependencies.n8n !== N8N_VERSION) {
-                writeFileSync(
-                    `${n8nDir}/package.json`,
-                    JSON.stringify(
-                        {
-                            name: 'n8n-engine',
-                            version: '0.0.8',
-                            private: true,
-                            dependencies: {
-                                n8n: N8N_VERSION,
-                            },
-                        },
-                        null,
-                        4,
-                    ),
-                );
-                forceInstall = true;
-            }
-        }
-
-        if (forceInstall || !existsSync(`${n8nDir}/node_modules`)) {
-            this.log.info('Executing n8n installation... Please wait it can take a while!');
-            await new Promise<void>((resolve, reject) => {
-                const npmCommand = this.getNpmCommand(n8nDir);
-                this.log.debug(`executing: "${npmCommand} install --omit=dev" in "${n8nDir}"`);
-                const child = exec(`${npmCommand} install --omit=dev`, { cwd: n8nDir });
-
-                child.stdout?.on('data', (data: Buffer) => this.log.debug(`[n8n-install] ${data.toString()}`));
-
-                child.stderr?.on('data', (data: Buffer) => this.log.debug(`[n8n-install] ${data.toString()}`));
-
-                child.on('exit', (code /* , signal */) => {
-                    // code 1 is a strange error that cannot be explained. Everything is installed but error :(
-                    if (code && code !== 1) {
-                        reject(new Error(`Cannot install: ${code}`));
-                    } else {
-                        this.log.info('n8n is installed');
-                        // command succeeded
-                        resolve();
-                    }
-                });
+        try {
+            await installEngine({
+                dir: n8nDir,
+                version: N8N_VERSION,
+                getNpmCommand: () => this.getNpmCommand(n8nDir),
+                log: this.log,
+                signal: this.installAbort.signal,
             });
+            return n8nDir;
+        } catch (e) {
+            if (this.stopping) {
+                return null;
+            }
+            this.log.error(`Cannot install n8n ${N8N_VERSION}: ${(e as Error).message}`);
+            return null;
         }
-
-        return n8nDir;
     }
 
     copyFilesToN8N(n8nDir: string): void {
@@ -674,7 +627,16 @@ export class N8NAdapter extends Adapter {
         setDefaultAutoSelectFamily?.(false);
 
         // Find out of n8n is installed in '../../node_modules' or in '../node_modules'
-        const n8nDir = await this.installN8N();
+        this.installPromise = this.installN8N();
+        const n8nDir = await this.installPromise;
+        if (this.stopping) {
+            return;
+        }
+        if (!n8nDir) {
+            this.log.error('n8n is not started. Solve the problem and restart the instance to install n8n again');
+            this.terminate(EXIT_CODES.ADAPTER_REQUESTED_TERMINATION);
+            return;
+        }
 
         this.copyFilesToN8N(n8nDir);
 
@@ -1398,6 +1360,9 @@ export class N8NAdapter extends Adapter {
             this.checkTimeout = undefined;
         }
         this.log.info('Destroying N8N integration');
+        // Otherwise npm would go on without the adapter, and the next start would install at the same time
+        this.installAbort.abort();
+        await this.installPromise;
         if (this.n8nProcess) {
             const killPromise = new Promise<void>(resolve => {
                 this.killResolve = resolve;

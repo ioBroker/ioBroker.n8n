@@ -17,6 +17,7 @@ const pack = JSON.parse((0, node_fs_1.readFileSync)((0, node_path_1.join)(__dirn
 // Read the version of n8n from the dependencies so dependabot can update it
 const N8N_VERSION = pack.devDependencies.n8n || pack.dependencies.n8n || '1.99.0';
 const webserver_1 = require("@iobroker/webserver");
+const install_1 = require("./lib/install");
 const socket_classes_1 = require("@iobroker/socket-classes");
 const ws_server_1 = require("@iobroker/ws-server");
 /** Feature a js-controller announces once it keeps the per-host registry of used resources. Since js-controller 8. */
@@ -62,6 +63,9 @@ class N8NAdapter extends adapter_core_1.Adapter {
     killResolve = null;
     certManager = null;
     stopping = false;
+    /** Stops a running installation of n8n */
+    installAbort = new AbortController();
+    installPromise = null;
     /** Ports of the n8n process registered in the used resources of the host, so they can be freed when n8n exits */
     reportedN8nPorts = [];
     /** Register and free go to the host one after another, so a free cannot overtake the register it undoes */
@@ -405,59 +409,26 @@ class N8NAdapter extends adapter_core_1.Adapter {
         this.log.warn('The location of npm is unknown!');
         return 'npm';
     }
+    /** Install n8n if required. Returns the directory of n8n, or null if there is no n8n that can be started */
     async installN8N() {
         const n8nDir = `${(0, adapter_core_1.getAbsoluteDefaultDataDir)()}n8n-engine`;
-        if (!(0, node_fs_1.existsSync)(n8nDir)) {
-            (0, node_fs_1.mkdirSync)(n8nDir);
-        }
-        let forceInstall = false;
-        if (!(0, node_fs_1.existsSync)(`${n8nDir}/package.json`)) {
-            (0, node_fs_1.writeFileSync)(`${n8nDir}/package.json`, JSON.stringify({
-                name: 'n8n-engine',
-                version: '0.0.8',
-                private: true,
-                dependencies: {
-                    n8n: N8N_VERSION,
-                },
-            }, null, 4));
-            forceInstall = true;
-        }
-        else {
-            const pack = JSON.parse((0, node_fs_1.readFileSync)(`${n8nDir}/package.json`).toString());
-            if (pack.dependencies.n8n !== N8N_VERSION) {
-                (0, node_fs_1.writeFileSync)(`${n8nDir}/package.json`, JSON.stringify({
-                    name: 'n8n-engine',
-                    version: '0.0.8',
-                    private: true,
-                    dependencies: {
-                        n8n: N8N_VERSION,
-                    },
-                }, null, 4));
-                forceInstall = true;
-            }
-        }
-        if (forceInstall || !(0, node_fs_1.existsSync)(`${n8nDir}/node_modules`)) {
-            this.log.info('Executing n8n installation... Please wait it can take a while!');
-            await new Promise((resolve, reject) => {
-                const npmCommand = this.getNpmCommand(n8nDir);
-                this.log.debug(`executing: "${npmCommand} install --omit=dev" in "${n8nDir}"`);
-                const child = (0, node_child_process_1.exec)(`${npmCommand} install --omit=dev`, { cwd: n8nDir });
-                child.stdout?.on('data', (data) => this.log.debug(`[n8n-install] ${data.toString()}`));
-                child.stderr?.on('data', (data) => this.log.debug(`[n8n-install] ${data.toString()}`));
-                child.on('exit', (code /* , signal */) => {
-                    // code 1 is a strange error that cannot be explained. Everything is installed but error :(
-                    if (code && code !== 1) {
-                        reject(new Error(`Cannot install: ${code}`));
-                    }
-                    else {
-                        this.log.info('n8n is installed');
-                        // command succeeded
-                        resolve();
-                    }
-                });
+        try {
+            await (0, install_1.installEngine)({
+                dir: n8nDir,
+                version: N8N_VERSION,
+                getNpmCommand: () => this.getNpmCommand(n8nDir),
+                log: this.log,
+                signal: this.installAbort.signal,
             });
+            return n8nDir;
         }
-        return n8nDir;
+        catch (e) {
+            if (this.stopping) {
+                return null;
+            }
+            this.log.error(`Cannot install n8n ${N8N_VERSION}: ${e.message}`);
+            return null;
+        }
     }
     copyFilesToN8N(n8nDir) {
         const srcDir = (0, node_path_1.join)(__dirname, '..', 'n8n-nodes-iobroker', 'dist');
@@ -547,7 +518,16 @@ class N8NAdapter extends adapter_core_1.Adapter {
         (0, node_dns_1.setDefaultResultOrder)('ipv4first');
         (0, node_net_1.setDefaultAutoSelectFamily)?.(false);
         // Find out of n8n is installed in '../../node_modules' or in '../node_modules'
-        const n8nDir = await this.installN8N();
+        this.installPromise = this.installN8N();
+        const n8nDir = await this.installPromise;
+        if (this.stopping) {
+            return;
+        }
+        if (!n8nDir) {
+            this.log.error('n8n is not started. Solve the problem and restart the instance to install n8n again');
+            this.terminate(adapter_core_1.EXIT_CODES.ADAPTER_REQUESTED_TERMINATION);
+            return;
+        }
         this.copyFilesToN8N(n8nDir);
         await this.startWebServer();
         let certs = null;
@@ -1246,6 +1226,9 @@ class N8NAdapter extends adapter_core_1.Adapter {
             this.checkTimeout = undefined;
         }
         this.log.info('Destroying N8N integration');
+        // Otherwise npm would go on without the adapter, and the next start would install at the same time
+        this.installAbort.abort();
+        await this.installPromise;
         if (this.n8nProcess) {
             const killPromise = new Promise(resolve => {
                 this.killResolve = resolve;
