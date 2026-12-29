@@ -20,6 +20,11 @@ With _n8n Adapter_ you can edit and execute [n8n](https://n8n.io/) workflows dir
 	### **WORK IN PROGRESS**
 -->
 ## Changelog
+### **WORK IN PROGRESS**
+- (@GermanBluefox) A failed or interrupted installation of n8n is reported with the error of npm and repeated on the next start
+- (@GermanBluefox) If an update of n8n fails, the installed version is started
+- (@GermanBluefox) Several instances install n8n one after another, and a running installation stops together with the instance
+
 ### 0.4.0 (2026-12-28)
 - (@GermanBluefox) Updated `@iobroker/socket-classes` to 2.14.3: it reads the repositories of js-controller 8
 - (@GermanBluefox) Presence sensors and mode selections have named controls: `presence`, `mode` and `actualMode`

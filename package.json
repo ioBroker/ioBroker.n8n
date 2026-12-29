@@ -65,6 +65,7 @@
     "build": "tsc -p tsconfig.build.json && cd n8n-nodes-iobroker && npm i && npm run build",
     "lint": "eslint -c eslint.config.mjs",
     "test:package": "mocha test/package --exit",
+    "test:unit": "mocha test/testInstall --exit",
     "test:integration": "npm run build && mocha test/testAdapter --exit",
     "test": "npm run test:package",
     "release": "release-script",
